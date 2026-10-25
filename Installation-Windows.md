@@ -143,7 +143,7 @@ If neither the Viewer nor the script can be used, you can create the same values
 
 1. In Device Manager, open each RealSense camera interface and note its **Device instance path**.
 2. Under each of the two `DeviceClasses` branches listed above, open the subkey whose name contains that device instance, then `#GLOBAL` → `Device Parameters`.
-3. Add a `DWORD (32-bit)` value `MetadataBufferSizeInKB0` with value `5`. For the `MI_00` (depth) interface of multi-pin devices, also add `MetadataBufferSizeInKB1`, `MetadataBufferSizeInKB2` and `MetadataBufferSizeInKB3` with value `5`, as the script does.
+3. Add a `DWORD (32-bit)` value `MetadataBufferSizeInKB0` with value `5`. For the `MI_00` (depth) interface of multi-pin devices, and for every interface of a `VID_38E5` device, also add `MetadataBufferSizeInKB1`, `MetadataBufferSizeInKB2` and `MetadataBufferSizeInKB3` with value `5`, as the script does.
 4. Repeat for every RealSense interface (depth, color, and so on).
 
 ![Registry value](https://raw.githubusercontent.com/realsenseai/librealsense/development/doc/img/win_md_reg_key.png)

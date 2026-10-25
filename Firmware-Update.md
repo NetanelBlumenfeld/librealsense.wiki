@@ -136,7 +136,7 @@ sudo rmmod d4xx && sudo modprobe d4xx
 or reboot the system
 ```
 
-For GMSL devices the library writes the whole image to the device's DFU character device and reports progress estimated from the image size, held below 100% until the write finishes *(changed in the next release)*. In v2.59.1 the image was written in 1 KB blocks with progress reported per block.
+For GMSL recovery devices the library writes the whole image to the device's DFU character device and reports progress estimated from the image size, held below 100% until the write finishes *(changed in the next release)*. In v2.59.1 the image was written in 1 KB blocks with progress reported per block.
 
 In the Viewer, a recovery device shows the same **Update Firmware** menu item; the Viewer writes the image to it directly and then waits for the camera to reconnect.
 
@@ -177,7 +177,7 @@ The public API is in [`include/librealsense2/h/rs_device.h`](https://github.com/
 | `rs2::update_device` | `RS2_EXTENSION_UPDATE_DEVICE` | A device in update (recovery/DFU) state. |
 | `rs2::update_device::update(image, [callback])` | `rs2_update_firmware`, `rs2_update_firmware_cpp` | Write a signed image. Runs on the caller's thread; the callback gets progress from 0 to 1. |
 | `rs2::device::is_in_recovery_mode()` | `rs2_is_in_recovery_mode` | `true` for a device in recovery mode. |
-| | `rs2_get_firmware_min_version` | Minimum firmware version supported by the device's SKU, as a dotted string. |
+| `rs2::device::get_firmware_min_version()` | `rs2_get_firmware_min_version` | Minimum firmware version supported by the device's SKU, as a dotted string. |
 
 `rs2_update_firmware` and `rs2_update_firmware_cpp` work only on a device for which `is<rs2::update_device>()` is true. For a USB camera, call `enter_update_state()` first and find the device again by `RS2_CAMERA_INFO_FIRMWARE_UPDATE_ID`, which both tools use to match the device across the switch. A short C++ version of what `rs-fw-update` does for one USB camera:
 

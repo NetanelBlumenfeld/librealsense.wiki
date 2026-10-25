@@ -90,7 +90,7 @@ What the build does with each of these:
 - **OpenSSL (`libssl-dev`)**: the libcurl build uses OpenSSL on Linux (`-DCURL_USE_OPENSSL=ON`).
 - **libusb (`libusb-1.0-0-dev`)**: used if found. Otherwise CMake prints `libusb not found; using internal version` and builds libusb from source ([`CMake/libusb_config.cmake`](https://github.com/realsenseai/librealsense/blob/development/CMake/libusb_config.cmake)).
 - **libudev (`libudev-dev`, found through `pkg-config`)**: optional for the V4L2 backend. Without it, CMake prints `UDEV not found; using polling device-watcher!` and the library polls for device changes instead of using udev events ([`src/linux/CMakeLists.txt`](https://github.com/realsenseai/librealsense/blob/development/src/linux/CMakeLists.txt)).
-- **OpenGL and GLFW**: needed only for the graphical tools and examples (`BUILD_GRAPHICAL_EXAMPLES`, `ON` by default). OpenGL is a required package in [`CMake/opengl_config.cmake`](https://github.com/realsenseai/librealsense/blob/development/CMake/opengl_config.cmake). If GLFW 3.3 is not found, CMake prints `GLFW 3.3 not found; using internal version` and builds the bundled copy in `third-party/glfw`, which needs the X11 development headers.
+- **OpenGL and GLFW**: needed whenever `BUILD_EXAMPLES` and `BUILD_GLSL_EXTENSIONS` are `ON` (both by default), for the `realsense2-gl` library and the examples, even with `BUILD_GRAPHICAL_EXAMPLES=OFF` ([`CMakeLists.txt`](https://github.com/realsenseai/librealsense/blob/development/CMakeLists.txt)). OpenGL is a required package in [`CMake/opengl_config.cmake`](https://github.com/realsenseai/librealsense/blob/development/CMake/opengl_config.cmake). If GLFW 3.3 is not found, CMake prints `GLFW 3.3 not found; using internal version` and builds the bundled copy in `third-party/glfw`, which needs the X11 development headers.
 - **v4l-utils**: `scripts/setup_udev_rules.sh` stops with `v4l2-ctl not found, install with: sudo apt install v4l-utils` when `v4l2-ctl` is missing.
 
 ### 2. Get the source
@@ -162,8 +162,8 @@ The script accepts these arguments:
 | `reset` | Rebuild and reinstall the stock Ubuntu modules without the RealSense patches. |
 | `ko` | Rebuild the modules from the existing source tree without fetching or patching it again. |
 | `uvc_dbg` | Also apply the `uvcvideo`/`videobuf2` debug patch. |
-| `xhci-patch` | Apply the xHCI and videobuf2 backports. Accepted only on kernel 4.4; on any other kernel the script exits. |
-| `build_usbcore_modules` | Also rebuild the usbcore, USB host and usbhid modules. Implies `xhci-patch`, so it is also accepted only on kernel 4.4. |
+| `xhci-patch` | Apply the xHCI and videobuf2 backports. Accepted only on kernel 4.4, which is not in the table above, so the script always exits. |
+| `build_usbcore_modules` | Also rebuild the usbcore, USB host and usbhid modules. Implies `xhci-patch`, so the script also always exits. |
 | `ubuntu <codename>` | Use this codename instead of the running system's, and only build the modules (do not load them). |
 | `kernel <version>` | Build for this kernel version instead of `uname -r`, and only build the modules. |
 
@@ -196,7 +196,7 @@ What the default configuration does:
 Common variations:
 
 ```sh
-# No OpenGL/X11: build the library, non-graphical examples and tools only
+# No graphical tools and examples (OpenGL is still needed for the examples)
 cmake .. -DBUILD_GRAPHICAL_EXAMPLES=OFF
 
 # Library and tools only, no examples
